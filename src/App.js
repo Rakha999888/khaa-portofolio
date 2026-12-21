@@ -1,26 +1,21 @@
-import React, { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import Intro from './components/Intro';
+import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import About from './components/About';
 import Projects from './components/Projects';
 import KantorRakha from './components/KantorRakha';
+import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
-  const [introDone, setIntroDone] = useState(false);
-
   return (
-    <div className="grain relative min-h-screen bg-ink-950 text-white">
-      <AnimatePresence>{!introDone && <Intro onDone={() => setIntroDone(true)} />}</AnimatePresence>
+    <div className="min-h-screen bg-paper text-ink">
       <Header />
       <main>
         <Hero />
-        <About />
         <Projects />
         <KantorRakha />
+        <About />
         <Contact />
       </main>
       <Footer />

@@ -1,79 +1,75 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FiArrowUpRight } from 'react-icons/fi';
+import React, { useState } from 'react';
 import { projects } from '../data/profile';
 
-function Projects() {
-  return (
-    <section id="projects" className="section overflow-hidden">
-      <div className="pointer-events-none absolute right-0 top-40 h-96 w-96 animate-aurora rounded-full bg-cyan/10 blur-[130px]" />
-      <div className="container-x relative">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-12 md:mb-16"
-        >
-          <span className="eyebrow">02 — Proyek</span>
-          <h2 className="h-display mt-5 text-5xl md:text-7xl">
-            Karya <span className="accent-serif text-lime">pilihan</span>
-          </h2>
-        </motion.div>
+// Work list. On desktop, hovering a row shows a screenshot that follows the cursor.
+const Projects = () => {
+  const [active, setActive] = useState(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => {
-            const featured = i === 0;
-            return (
-              <motion.article
-                key={p.title}
-                initial={{ opacity: 0, y: 36 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.7, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className={`group card flex flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-lime/40 hover:shadow-[0_0_60px_-20px_rgba(198,255,61,0.5)] ${
-                  featured ? 'md:col-span-2' : ''
-                }`}
-              >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent" />
-                </div>
-                <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-mute">
-                    <span>{String(i + 1).padStart(2, '0')}</span>
-                    <span>{p.year}</span>
-                  </div>
-                  <h3 className={`h-display mt-4 ${featured ? 'text-4xl md:text-5xl' : 'text-3xl'}`}>{p.title}</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-white/65 md:text-base">{p.description}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <span key={t} className="chip">{t}</span>
-                    ))}
-                  </div>
-                  <a
-                    href={p.demoLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-7 inline-flex items-center gap-2 self-start text-sm font-medium text-lime"
-                  >
-                    Lihat Demo
-                    <FiArrowUpRight className="text-lg transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-                  </a>
-                </div>
-              </motion.article>
-            );
-          })}
+  return (
+    <section id="work" className="section" onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })}>
+      <div className="wrap">
+        <div className="mb-10 flex items-end justify-between gap-6 md:mb-14">
+          <h2 className="h2">Selected work</h2>
+          <span className="font-mono text-xs text-mute">({String(projects.length).padStart(2, '0')})</span>
         </div>
+
+        <ul className="border-t border-ink" onMouseLeave={() => setActive(null)}>
+          {projects.map((project, i) => (
+            <li key={project.title} className="border-b border-line">
+              <a
+                href={project.demoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onBlur={() => setActive(null)}
+                className="group grid grid-cols-[2.5rem_1fr] gap-x-4 py-6 md:grid-cols-[3.5rem_1.1fr_1fr_auto] md:items-baseline md:gap-x-8 md:py-8"
+              >
+                <span className="font-mono text-xs text-mute md:text-sm">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-display text-3xl font-bold tracking-[-0.03em] transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-accent md:text-5xl">
+                  {project.title}
+                </h3>
+                <div className="col-start-2 mt-3 md:col-start-auto md:mt-0">
+                  <p className="leading-relaxed text-mute">{project.description}</p>
+                  <p className="mt-2 font-mono text-xs text-mute/80">{project.tech.join(' · ')}</p>
+                </div>
+                <span className="col-start-2 mt-3 font-mono text-xs text-mute md:col-start-auto md:mt-0 md:text-sm">
+                  {project.year} ↗
+                </span>
+                <img
+                  src={project.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="col-start-2 mt-5 aspect-[16/10] w-full border border-line object-cover object-top md:hidden"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="preview pointer-events-none fixed left-0 top-0 z-30 hidden w-80 md:block"
+        style={{
+          opacity: active === null ? 0 : 1,
+          transform: `translate(${pos.x + 24}px, ${pos.y - 100}px) scale(${active === null ? 0.96 : 1})`,
+        }}
+      >
+        {projects.map((project, i) => (
+          <img
+            key={project.title}
+            src={project.image}
+            alt=""
+            loading="lazy"
+            className={`aspect-[16/10] w-full border border-ink object-cover object-top shadow-2xl ${active === i ? 'block' : 'hidden'}`}
+          />
+        ))}
       </div>
     </section>
   );
-}
+};
 
 export default Projects;
