@@ -1,119 +1,103 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail, FiPhone, FiArrowUp } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiArrowUp, FiArrowRight } from 'react-icons/fi';
+import { profile, navItems, KANTOR_RAKHA_URL } from '../data/profile';
+
+const socialLinks = [
+  { icon: FiGithub, label: 'GitHub', url: profile.github },
+  { icon: FiLinkedin, label: 'LinkedIn', url: profile.linkedin },
+];
 
 const Footer = () => {
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  const handleSocialClick = (url) => {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const socialLinks = [
-    { 
-      icon: <FiGithub />, 
-      url: 'https://github.com/Rakha999888', 
-      label: 'GitHub' 
-    },
-    { 
-      icon: <FiLinkedin />, 
-      url: 'https://www.linkedin.com/in/muhammad-rakha-akbar/', 
-      label: 'LinkedIn' 
-    }
-  ];
 
   return (
-    <footer className="relative bg-darker-blue/80 backdrop-blur-md border-t border-white/10">
-      <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
-          {/* Left side */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.5 }}
-          >
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Let's Connect</h3>
-            <p className="text-white/70 text-sm sm:text-base mb-4 sm:mb-6 max-w-md">
-              Have a project in mind or want to discuss potential opportunities? 
-              Feel free to reach out through any of these channels.
+    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-ink-900/60">
+      <div className="container-x pt-16 md:pt-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          {/* Ajakan + sosial */}
+          <div className="md:col-span-5">
+            <p className="h-display text-3xl md:text-4xl">
+              Yuk ngobrol <span className="accent-serif text-lime">sekarang</span>
             </p>
-            <div className="flex flex-wrap gap-3 sm:gap-4">
-              {socialLinks.map((link, index) => (
-                <motion.button
-                  key={index}
-                  onClick={() => handleSocialClick(link.url)}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border border-white/10 bg-darker-blue/50 hover:bg-neon-green/10 hover:border-neon-green/30 transition-colors duration-300 text-white/70 hover:text-neon-green text-sm sm:text-base"
-                  whileHover={{ y: -3 }}
-                  aria-label={link.label}
-                  type="button"
+            <div className="mt-6 flex flex-wrap gap-3">
+              {socialLinks.map(({ icon: Icon, label, url }) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-lime/40 hover:text-lime"
                 >
-                  {link.icon}
-                </motion.button>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-       
-          <motion.div
-            className="md:text-right"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Quick Links</h3>
-            <ul className="space-y-1.5 sm:space-y-2">
-              {[
-                { name: 'About', href: '#about' },
-                { name: 'Project', href: '#project' },
-                { name: 'Contact Us', href: '#contact' },
-              ].map((item, index) => (
-                <li key={index}>
-                  <a 
+          {/* Link cepat */}
+          <nav aria-label="Tautan cepat" className="md:col-span-3">
+            <p className="eyebrow">Navigasi</p>
+            <ul className="mt-5 space-y-2">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a
                     href={item.href}
-                    className="text-sm sm:text-base text-white/70 hover:text-neon-green transition-colors duration-300 inline-block py-1"
+                    className="inline-block py-1 text-white/70 transition-colors duration-300 hover:text-lime"
                   >
                     {item.name}
                   </a>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </nav>
+
+          {/* Kantor Rakha */}
+          <div className="md:col-span-4">
+            <p className="eyebrow">Proyek</p>
+            <a
+              href={KANTOR_RAKHA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card card-hover group mt-5 flex items-center justify-between gap-4 rounded-2xl p-5"
+            >
+              <span>
+                <span className="block text-white">Cek Kantor Rakha</span>
+                <span className="mt-1 block text-sm text-mute">Kantor open world isometrik</span>
+              </span>
+              <FiArrowRight
+                className="h-5 w-5 flex-shrink-0 text-lime transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </div>
 
-      
-        <motion.div 
-          className="border-t border-white/5 mt-8 sm:mt-12 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-2"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-30px" }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+        {/* Wordmark raksasa */}
+        <div
+          className="mt-16 select-none overflow-hidden text-center font-sans text-[18vw] font-semibold leading-[0.8] tracking-tighter md:mt-20"
+          aria-hidden="true"
         >
-          <p className="text-white/50 text-xs sm:text-sm">
-            &copy; {new Date().getFullYear()} Khaa. All rights reserved.
-          </p>
-        </motion.div>
-      </div>
+          <span className="text-gradient opacity-[0.14]">{profile.brand}</span>
+        </div>
 
-  
-      <motion.button
-        onClick={scrollToTop}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neon-green/10 backdrop-blur-sm border border-neon-green/30 flex items-center justify-center text-neon-green hover:bg-neon-green/20 transition-colors duration-300 z-40"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5 }}
-        aria-label="Scroll to top"
-      >
-        <FiArrowUp className="w-4 h-4 sm:w-5 sm:h-5" />
-      </motion.button>
+        {/* Bawah */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] py-8 text-sm text-white/50 sm:flex-row">
+          <p>
+            &copy; {new Date().getFullYear()} {profile.name}
+          </p>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-white/70 transition-colors duration-300 hover:border-lime/40 hover:text-lime"
+          >
+            <FiArrowUp className="h-4 w-4" aria-hidden="true" />
+            Kembali ke atas
+          </button>
+        </div>
+      </div>
     </footer>
   );
 };
