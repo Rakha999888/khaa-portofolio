@@ -65,6 +65,11 @@ module.exports = {
           noErrorOnMissing: true,
         },
         {
+          from: 'public/_headers',
+          to: '_headers',
+          toType: 'file',
+        },
+        {
           from: 'public/kantor-rakha',
           to: 'kantor-rakha',
           noErrorOnMissing: true,

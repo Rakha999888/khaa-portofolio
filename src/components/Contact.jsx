@@ -55,19 +55,19 @@ const Contact = () => {
     <section id="contact" className="section">
       <div className="wrap">
         <p className="label">Contact</p>
-        <h2 className="display mt-5 text-6xl md:text-9xl">
+        <h2 className="display mt-4 text-[3.4rem] leading-[0.9] sm:text-7xl md:text-9xl">
           Let&rsquo;s work
           <br />
           together<span className="text-accent">.</span>
         </h2>
         <a
           href={`mailto:${profile.email}`}
-          className="mt-8 inline-block break-all font-display text-2xl font-bold tracking-tight underline decoration-2 underline-offset-8 transition-colors hover:text-accent md:text-4xl"
+          className="mt-8 inline-block break-all font-display text-[6.2vw] font-bold tracking-tight underline sm:text-2xl decoration-2 underline-offset-8 transition-colors hover:text-accent md:text-4xl"
         >
           {profile.email}
         </a>
 
-        <div className="mt-16 grid gap-12 md:grid-cols-[1fr_1.4fr] md:gap-16">
+        <div className="mt-12 grid gap-10 md:mt-16 md:gap-12 md:grid-cols-[1fr_1.4fr] md:gap-16">
           <div>
             <p className="max-w-sm text-lg leading-relaxed text-mute">
               Have a project, a job offer, or just want to chat? Send a message, or reach me on WhatsApp.
@@ -94,7 +94,7 @@ const Contact = () => {
             </label>
 
             <div className="flex flex-wrap items-center gap-4">
-              <button type="submit" disabled={isSubmitting} className="button disabled:opacity-60">
+              <button type="submit" disabled={isSubmitting} className="button w-full justify-center disabled:opacity-60 sm:w-auto">
                 {isSubmitting ? 'Sending…' : 'Send message'}
               </button>
               <p role="status" className="text-sm">
