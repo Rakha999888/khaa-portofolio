@@ -4,7 +4,7 @@ Front-end web developer portfolio built with React and Tailwind CSS. Site copy i
 
 ## Isi
 
-- **Hero** dengan nama besar, foto, dan jam Jakarta asli
+- **Hero** dengan nama besar, foto, dan jam Medan asli
 - **Tentang**: profil, quote, skill, tools, tanggal lahir, hobi
 - **Selected work** (preview gambar muncul saat hover di desktop): Ruang Suara, NutriJel, Toyota Indonesia, Notes App, KHA PhotoBooth
 - **Kantor Rakha**: dunia kantor isometrik yang hidup mengikuti jam WIB, dibuka lewat tombol **Cek Kantor Rakha** (`/kantor-rakha/`)

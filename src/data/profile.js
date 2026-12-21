@@ -5,7 +5,8 @@ export const profile = {
   name: 'Muhammad Rakha Akbar',
   firstName: 'Rakha',
   role: 'Web Developer',
-  location: 'Indonesia',
+  location: 'Medan, Indonesia',
+  city: 'Medan',
   timeZone: 'Asia/Jakarta',
   intro:
     'I build websites with React and Tailwind CSS, focused on the front end: clean layouts, fast pages, and interactions that feel right.',
@@ -78,11 +79,11 @@ export const projects = [
 export const kantorRakha = {
   title: 'Kantor Rakha',
   description:
-    'An isometric open-world office that runs on Jakarta time. Five characters live out a full workday: clocking in at the gate, morning briefing, focused work, coffee breaks, congregational prayer, lunch, badminton, meetings, and heading home.',
+    'An isometric open-world office that runs on Western Indonesia Time (WIB). Five characters live out a full workday: clocking in at the gate, morning briefing, focused work, coffee breaks, congregational prayer, lunch, badminton, meetings, and heading home.',
   image: '/asset/kantor-rakha.webp',
   tech: ['JavaScript', 'Canvas 2D', 'No libraries'],
   highlights: [
-    ['Real clock', 'Follows Jakarta time (WIB)'],
+    ['Real clock', 'Follows WIB, live'],
     ['Prayer times', 'Calculated daily, Kemenag method'],
     ['Day and night', 'Lights turn on when it gets dark'],
     ['Five characters', 'Each with their own habits'],

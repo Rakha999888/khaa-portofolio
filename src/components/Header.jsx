@@ -21,7 +21,7 @@ const Header = () => {
         </nav>
 
         <div className="hidden font-mono text-xs text-mute md:block">
-          Jakarta <Clock timeZone={profile.timeZone} />
+          {profile.city} <Clock timeZone={profile.timeZone} />
         </div>
 
         <button
