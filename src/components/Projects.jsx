@@ -1,47 +1,75 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { projects } from '../data/profile';
 
-const Projects = () => (
-  <section id="projects" className="section">
-    <div className="wrap">
-      <div className="mb-10 flex items-baseline justify-between">
-        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Proyek</h2>
-        <span className="label">{projects.length} proyek</span>
+// Work list. On desktop, hovering a row shows a screenshot that follows the cursor.
+const Projects = () => {
+  const [active, setActive] = useState(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+
+  return (
+    <section id="work" className="section" onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })}>
+      <div className="wrap">
+        <div className="mb-10 flex items-end justify-between gap-6 md:mb-14">
+          <h2 className="h2">Selected work</h2>
+          <span className="font-mono text-xs text-mute">({String(projects.length).padStart(2, '0')})</span>
+        </div>
+
+        <ul className="border-t border-ink" onMouseLeave={() => setActive(null)}>
+          {projects.map((project, i) => (
+            <li key={project.title} className="border-b border-line">
+              <a
+                href={project.demoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onBlur={() => setActive(null)}
+                className="group grid grid-cols-[2.5rem_1fr] gap-x-4 py-6 md:grid-cols-[3.5rem_1.1fr_1fr_auto] md:items-baseline md:gap-x-8 md:py-8"
+              >
+                <span className="font-mono text-xs text-mute md:text-sm">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-display text-3xl font-bold tracking-[-0.03em] transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-accent md:text-5xl">
+                  {project.title}
+                </h3>
+                <div className="col-start-2 mt-3 md:col-start-auto md:mt-0">
+                  <p className="leading-relaxed text-mute">{project.description}</p>
+                  <p className="mt-2 font-mono text-xs text-mute/80">{project.tech.join(' · ')}</p>
+                </div>
+                <span className="col-start-2 mt-3 font-mono text-xs text-mute md:col-start-auto md:mt-0 md:text-sm">
+                  {project.year} ↗
+                </span>
+                <img
+                  src={project.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="col-start-2 mt-5 aspect-[16/10] w-full border border-line object-cover object-top md:hidden"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <ul className="divide-y divide-line border-y border-line">
-        {projects.map((project) => (
-          <li key={project.title}>
-            <a
-              href={project.demoLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group grid gap-5 py-8 md:grid-cols-[240px_1fr_auto] md:items-start md:gap-8"
-            >
-              <img
-                src={project.image}
-                alt={`Tampilan ${project.title}`}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/10] w-full border border-line object-cover object-top"
-              />
-              <div>
-                <h3 className="text-xl font-semibold tracking-tight group-hover:text-accent">{project.title}</h3>
-                <p className="mt-2 max-w-xl leading-relaxed text-mute">{project.description}</p>
-                <p className="mt-3 font-mono text-xs text-mute">{project.tech.join(' / ')}</p>
-              </div>
-              <div className="flex items-center gap-4 text-sm md:flex-col md:items-end md:gap-2">
-                <span className="font-mono text-mute">{project.year}</span>
-                <span className="underline decoration-line underline-offset-4 group-hover:text-accent group-hover:decoration-accent">
-                  Buka ↗
-                </span>
-              </div>
-            </a>
-          </li>
+      <div
+        aria-hidden="true"
+        className="preview pointer-events-none fixed left-0 top-0 z-30 hidden w-80 md:block"
+        style={{
+          opacity: active === null ? 0 : 1,
+          transform: `translate(${pos.x + 24}px, ${pos.y - 100}px) scale(${active === null ? 0.96 : 1})`,
+        }}
+      >
+        {projects.map((project, i) => (
+          <img
+            key={project.title}
+            src={project.image}
+            alt=""
+            loading="lazy"
+            className={`aspect-[16/10] w-full border border-ink object-cover object-top shadow-2xl ${active === i ? 'block' : 'hidden'}`}
+          />
         ))}
-      </ul>
-    </div>
-  </section>
-);
+      </div>
+    </section>
+  );
+};
 
 export default Projects;

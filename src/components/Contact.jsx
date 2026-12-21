@@ -53,58 +53,59 @@ const Contact = () => {
 
   return (
     <section id="contact" className="section">
-      <div className="wrap grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Kontak</h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-mute">
-            Ada proyek, tawaran kerja, atau sekadar mau ngobrol? Kirim pesan lewat form, atau hubungi langsung.
-          </p>
-          <dl className="mt-8 space-y-4">
-            <div>
-              <dt className="label">Email</dt>
-              <dd className="mt-1">
-                <a href={`mailto:${profile.email}`} className="link text-lg">{profile.email}</a>
-              </dd>
-            </div>
-            <div>
-              <dt className="label">WhatsApp</dt>
-              <dd className="mt-1">
-                <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer" className="link text-lg">
-                  {profile.whatsapp}
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </div>
+      <div className="wrap">
+        <p className="label">Contact</p>
+        <h2 className="display mt-5 text-6xl md:text-9xl">
+          Let&rsquo;s work
+          <br />
+          together<span className="text-accent">.</span>
+        </h2>
+        <a
+          href={`mailto:${profile.email}`}
+          className="mt-8 inline-block break-all font-display text-2xl font-bold tracking-tight underline decoration-2 underline-offset-8 transition-colors hover:text-accent md:text-4xl"
+        >
+          {profile.email}
+        </a>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="block text-sm font-medium">
-              Nama
-              <input type="text" name="name" value={formData.name} onChange={handleChange} required className={field} />
-            </label>
-            <label className="block text-sm font-medium">
-              Email
-              <input type="email" name="email" value={formData.email} onChange={handleChange} required className={field} />
-            </label>
-          </div>
-          <label className="block text-sm font-medium">
-            Pesan
-            <textarea name="message" rows="5" value={formData.message} onChange={handleChange} required className={`${field} resize-y`} />
-          </label>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <button type="submit" disabled={isSubmitting} className="button disabled:opacity-60">
-              {isSubmitting ? 'Mengirim…' : 'Kirim pesan'}
-            </button>
-            <p role="status" className="text-sm">
-              {submitStatus === 'success' && <span>Terima kasih, pesanmu sudah terkirim.</span>}
-              {submitStatus === 'error' && (
-                <span className="text-accent">Gagal mengirim. Coba lagi atau email langsung.</span>
-              )}
+        <div className="mt-16 grid gap-12 md:grid-cols-[1fr_1.4fr] md:gap-16">
+          <div>
+            <p className="max-w-sm text-lg leading-relaxed text-mute">
+              Have a project, a job offer, or just want to chat? Send a message, or reach me on WhatsApp.
             </p>
+            <a href={profile.whatsappUrl} target="_blank" rel="noopener noreferrer" className="link mt-5 inline-block text-lg">
+              WhatsApp {profile.whatsapp} ↗
+            </a>
           </div>
-        </form>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <label className="block text-sm font-medium">
+                Name
+                <input type="text" name="name" value={formData.name} onChange={handleChange} required className={field} />
+              </label>
+              <label className="block text-sm font-medium">
+                Email
+                <input type="email" name="email" value={formData.email} onChange={handleChange} required className={field} />
+              </label>
+            </div>
+            <label className="block text-sm font-medium">
+              Message
+              <textarea name="message" rows="5" value={formData.message} onChange={handleChange} required className={`${field} resize-y`} />
+            </label>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <button type="submit" disabled={isSubmitting} className="button disabled:opacity-60">
+                {isSubmitting ? 'Sending…' : 'Send message'}
+              </button>
+              <p role="status" className="text-sm">
+                {submitStatus === 'success' && <span>Thanks, your message has been sent.</span>}
+                {submitStatus === 'error' && (
+                  <span className="text-accent">Could not send. Please try again or email me directly.</span>
+                )}
+              </p>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   );

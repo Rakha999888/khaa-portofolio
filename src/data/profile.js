@@ -1,19 +1,21 @@
-// Semua data diri dan konten portofolio ada di sini, supaya mudah diubah.
+// All personal data and portfolio content lives here, so it is easy to edit.
 export const KANTOR_RAKHA_URL = '/kantor-rakha/index.html';
 
 export const profile = {
   name: 'Muhammad Rakha Akbar',
-  nickname: 'Rakha',
-  brand: 'Khaa',
+  firstName: 'Rakha',
   role: 'Web Developer',
-  tagline: 'Saya membuat website dengan React dan Tailwind CSS. Di bawah ini beberapa proyek yang sudah saya kerjakan.',
+  location: 'Indonesia',
+  timeZone: 'Asia/Jakarta',
+  intro:
+    'I build websites with React and Tailwind CSS, focused on the front end: clean layouts, fast pages, and interactions that feel right.',
   about:
     "I'm a passionate web developer with experience in creating responsive and interactive websites. I specialize in front-end development, turning ideas into beautiful and functional digital experiences.",
   quoteTitle: 'Happiness is actually simple,',
   quoteBody:
     "it's about how we can go through sadness first. Every challenge we face is a stepping stone to greater happiness and success in life.",
-  birthDate: '05-10-2004',
-  hobby: 'Game dan Code',
+  birthDate: '5 October 2004',
+  hobby: 'Gaming and coding',
   photo: '/asset/rakha.webp',
   email: 'rakhaakbar522@gmail.com',
   whatsapp: '+62 878-8405-9614',
@@ -33,7 +35,7 @@ export const tools = [
 export const projects = [
   {
     title: 'Ruang Suara',
-    description: 'Platform aspirasi masyarakat yang memberikan kebebasan untuk menyampaikan pendapat secara terbuka maupun anonim.',
+    description: 'A public aspiration platform where people can share their opinions openly or anonymously.',
     demoLink: 'https://ruangsuara.netlify.app/',
     image: '/asset/ruang-suara.webp',
     year: '2025',
@@ -41,7 +43,7 @@ export const projects = [
   },
   {
     title: 'NutriJel',
-    description: 'Platform yang membantu kamu memahami informasi nutrisi secara sederhana dan praktis.',
+    description: 'Helps you understand nutrition information in a simple, practical way.',
     demoLink: 'https://nutrijel.netlify.app/home',
     image: '/asset/nutrijel.webp',
     year: '2025',
@@ -49,7 +51,7 @@ export const projects = [
   },
   {
     title: 'Toyota Indonesia',
-    description: 'Platform resmi yang memperkenalkan sejarah perusahaan, berbagai model kendaraan, dan teknologi otomotif mutakhir.',
+    description: 'A site introducing the company history, vehicle lineup, and automotive technology.',
     demoLink: 'https://khaa-toyotahtml.netlify.app/',
     image: '/asset/toyota.webp',
     year: '2025',
@@ -57,7 +59,7 @@ export const projects = [
   },
   {
     title: 'Notes App',
-    description: 'Aplikasi sederhana untuk menulis, melihat, dan mengarsipkan catatan secara langsung di halaman web.',
+    description: 'A simple app to write, view, and archive notes right in the browser.',
     demoLink: 'https://apiwebkhaa.netlify.app/',
     image: '/asset/notes-app.webp',
     year: '2025',
@@ -65,7 +67,7 @@ export const projects = [
   },
   {
     title: 'KHA PhotoBooth',
-    description: 'Aplikasi web interaktif yang memungkinkan pengguna mengambil foto dan menerapkan berbagai filter kreatif.',
+    description: 'An interactive web app for taking photos with your webcam and applying creative filters.',
     demoLink: 'https://photobothkhaa.netlify.app/',
     image: '/asset/photobooth.webp',
     year: '2025',
@@ -76,15 +78,20 @@ export const projects = [
 export const kantorRakha = {
   title: 'Kantor Rakha',
   description:
-    'Kantor open world tampak atas (isometrik) bergaya game strategi. Lima karyawan menjalani hari kerja yang hidup mengikuti jam WIB: absen, briefing, kerja, ngopi, sholat berjamaah, makan siang, bulu tangkis, rapat, sampai pulang.',
+    'An isometric open-world office that runs on Jakarta time. Five characters live out a full workday: clocking in at the gate, morning briefing, focused work, coffee breaks, congregational prayer, lunch, badminton, meetings, and heading home.',
   image: '/asset/kantor-rakha.webp',
-  tech: ['JavaScript', 'Canvas 2D'],
-  highlights: ['Jam mengikuti WIB', 'Jadwal sholat Kemenag', 'Siang dan malam', 'Lima karakter'],
+  tech: ['JavaScript', 'Canvas 2D', 'No libraries'],
+  highlights: [
+    ['Real clock', 'Follows Jakarta time (WIB)'],
+    ['Prayer times', 'Calculated daily, Kemenag method'],
+    ['Day and night', 'Lights turn on when it gets dark'],
+    ['Five characters', 'Each with their own habits'],
+  ],
 };
 
 export const navItems = [
-  { name: 'Proyek', href: '#projects' },
+  { name: 'Work', href: '#work' },
   { name: 'Kantor Rakha', href: '#kantor-rakha' },
-  { name: 'Tentang', href: '#about' },
-  { name: 'Kontak', href: '#contact' },
+  { name: 'About', href: '#about' },
+  { name: 'Contact', href: '#contact' },
 ];
