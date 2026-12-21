@@ -1,27 +1,30 @@
 import React, { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import Intro from './components/Intro';
+import { motion, AnimatePresence } from 'framer-motion';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
-import Projects from './components/Projects';
-import KantorRakha from './components/KantorRakha';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CountdownAnimation from './components/CountdownAnimation';
+import Projects from './components/Projects';
 
 function App() {
-  const [introDone, setIntroDone] = useState(false);
+  const [showContent, setShowContent] = useState(false);
+
+  if (!showContent) {
+    return <CountdownAnimation onComplete={() => setShowContent(true)} />;
+  }
 
   return (
-    <div className="grain relative min-h-screen bg-ink-950 text-white">
-      <AnimatePresence>{!introDone && <Intro onDone={() => setIntroDone(true)} />}</AnimatePresence>
+    <div className="App min-h-screen bg-darker-blue text-white">
       <Header />
       <main>
-        <Hero />
-        <About />
-        <Projects />
-        <KantorRakha />
-        <Contact />
+        <AnimatePresence mode="wait">
+          <Hero />
+          <About />
+          <Projects />
+          <Contact />
+        </AnimatePresence>
       </main>
       <Footer />
     </div>
