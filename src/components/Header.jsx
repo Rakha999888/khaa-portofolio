@@ -51,7 +51,7 @@ const Header = () => {
       {open && (
         <nav
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-14 z-50 flex flex-col justify-between bg-paper px-5 pb-8 pt-6 md:hidden"
+          className="fixed inset-x-0 bottom-0 top-14 z-50 flex flex-col justify-between overflow-y-auto bg-paper px-5 pb-8 pt-4 md:hidden"
           aria-label="Mobile"
         >
           <div>
@@ -59,11 +59,14 @@ const Header = () => {
               <a
                 key={item.href}
                 href={item.href}
-                className="flex items-baseline gap-4 border-b border-line py-4"
+                className="flex items-center justify-between border-b border-line py-5"
                 onClick={() => setOpen(false)}
               >
-                <span className="font-mono text-xs text-mute">0{i + 1}</span>
-                <span className="font-display text-5xl font-bold tracking-[-0.04em]">{item.name}</span>
+                <span className="flex items-baseline gap-3">
+                  <span className="w-5 font-mono text-[11px] text-mute">0{i + 1}</span>
+                  <span className="font-display text-3xl font-bold tracking-[-0.03em]">{item.name}</span>
+                </span>
+                <span className="text-mute" aria-hidden="true">→</span>
               </a>
             ))}
           </div>

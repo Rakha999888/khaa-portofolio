@@ -12,9 +12,9 @@ const About = () => (
   <section id="about" className="section">
     <div className="wrap">
       <h2 className="h2">About</h2>
-      <div className="mt-10 grid gap-12 md:grid-cols-[1.2fr_1fr] md:gap-16">
+      <div className="mt-8 grid gap-10 md:mt-10 md:grid-cols-[1.2fr_1fr] md:gap-16">
         <div>
-          <p className="text-2xl leading-snug md:text-3xl">{profile.about}</p>
+          <p className="text-xl leading-snug md:text-3xl">{profile.about}</p>
           <blockquote className="mt-10 border-l-4 border-accent pl-6">
             <p className="font-display text-xl font-bold tracking-tight">{profile.quoteTitle}</p>
             <p className="mt-2 leading-relaxed text-mute">{profile.quoteBody}</p>

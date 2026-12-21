@@ -31,10 +31,10 @@ const Projects = () => {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="col-span-2 mb-5 aspect-[16/10] w-full border border-line object-cover object-top md:hidden"
+                  className="col-span-2 mb-4 aspect-[16/10] w-full border border-line object-cover object-top md:hidden"
                 />
                 <span className="pt-1 font-mono text-xs text-mute md:pt-0 md:text-sm">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-display text-3xl font-bold tracking-[-0.03em] transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-accent md:text-5xl">
+                <h3 className="font-display text-[1.75rem] font-bold leading-tight tracking-[-0.03em] transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-accent md:text-5xl">
                   {project.title}
                 </h3>
                 <div className="col-start-2 mt-3 md:col-start-auto md:mt-0">
@@ -42,7 +42,7 @@ const Projects = () => {
                   <p className="mt-2 font-mono text-xs text-mute/80">{project.tech.join(' · ')}</p>
                 </div>
                 <span className="col-start-2 mt-3 font-mono text-xs text-mute md:col-start-auto md:mt-0 md:text-sm">
-                  {project.year} ↗
+                  {project.year} <span className="md:hidden">· Visit</span> ↗
                 </span>
 
               </a>
