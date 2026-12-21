@@ -7,7 +7,7 @@ const Projects = () => {
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
   return (
-    <section id="work" className="section" onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })}>
+    <section id="work" className="section scroll-mt-14" onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })}>
       <div className="wrap">
         <div className="mb-10 flex items-end justify-between gap-6 md:mb-14">
           <h2 className="h2">Selected work</h2>
@@ -24,9 +24,16 @@ const Projects = () => {
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(null)}
-                className="group grid grid-cols-[2.5rem_1fr] gap-x-4 py-6 md:grid-cols-[3.5rem_1.1fr_1fr_auto] md:items-baseline md:gap-x-8 md:py-8"
+                className="group grid grid-cols-[2rem_1fr] gap-x-3 py-7 md:grid-cols-[3.5rem_1.1fr_1fr_auto] md:items-baseline md:gap-x-8 md:py-8"
               >
-                <span className="font-mono text-xs text-mute md:text-sm">{String(i + 1).padStart(2, '0')}</span>
+                <img
+                  src={project.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="col-span-2 mb-5 aspect-[16/10] w-full border border-line object-cover object-top md:hidden"
+                />
+                <span className="pt-1 font-mono text-xs text-mute md:pt-0 md:text-sm">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="font-display text-3xl font-bold tracking-[-0.03em] transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-accent md:text-5xl">
                   {project.title}
                 </h3>
@@ -37,13 +44,7 @@ const Projects = () => {
                 <span className="col-start-2 mt-3 font-mono text-xs text-mute md:col-start-auto md:mt-0 md:text-sm">
                   {project.year} ↗
                 </span>
-                <img
-                  src={project.image}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="col-start-2 mt-5 aspect-[16/10] w-full border border-line object-cover object-top md:hidden"
-                />
+
               </a>
             </li>
           ))}
