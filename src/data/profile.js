@@ -6,7 +6,7 @@ export const profile = {
   nickname: 'Rakha',
   brand: 'Khaa',
   role: 'Web Developer',
-  tagline: 'Front-end developer yang mengubah ide menjadi pengalaman digital yang rapi, cepat, dan interaktif.',
+  tagline: 'Saya membuat website dengan React dan Tailwind CSS. Di bawah ini beberapa proyek yang sudah saya kerjakan.',
   about:
     "I'm a passionate web developer with experience in creating responsive and interactive websites. I specialize in front-end development, turning ideas into beautiful and functional digital experiences.",
   quoteTitle: 'Happiness is actually simple,',
@@ -78,14 +78,13 @@ export const kantorRakha = {
   description:
     'Kantor open world tampak atas (isometrik) bergaya game strategi. Lima karyawan menjalani hari kerja yang hidup mengikuti jam WIB: absen, briefing, kerja, ngopi, sholat berjamaah, makan siang, bulu tangkis, rapat, sampai pulang.',
   image: '/asset/kantor-rakha.webp',
-  image2: '/asset/kantor-rakha-2.webp',
-  tech: ['Canvas 2D', 'JavaScript', 'Tanpa library'],
-  highlights: ['Jam WIB real-time', 'Jadwal sholat Kemenag', 'Siang & malam', '5 karakter AI'],
+  tech: ['JavaScript', 'Canvas 2D'],
+  highlights: ['Jam mengikuti WIB', 'Jadwal sholat Kemenag', 'Siang dan malam', 'Lima karakter'],
 };
 
 export const navItems = [
-  { name: 'Tentang', href: '#about' },
   { name: 'Proyek', href: '#projects' },
   { name: 'Kantor Rakha', href: '#kantor-rakha' },
+  { name: 'Tentang', href: '#about' },
   { name: 'Kontak', href: '#contact' },
 ];

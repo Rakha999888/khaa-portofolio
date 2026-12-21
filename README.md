@@ -1,11 +1,11 @@
 # Portfolio · Muhammad Rakha Akbar
 
-Portofolio web developer front-end, dibangun dengan React, Framer Motion, dan Tailwind CSS. Live: [khaaportofolio.netlify.app](https://khaaportofolio.netlify.app/)
+Portofolio web developer front-end, dibangun dengan React dan Tailwind CSS. Live: [khaaportofolio.netlify.app](https://khaaportofolio.netlify.app/)
 
 ## Isi
 
-- **Hero** dengan foto, info pribadi (klik foto), dan marquee skill
-- **Tentang**: bento grid profil, quote, skill, tools
+- **Pembuka** dengan foto dan perkenalan singkat
+- **Tentang**: profil, quote, skill, tools, tanggal lahir, hobi
 - **Proyek**: Ruang Suara, NutriJel, Toyota Indonesia, Notes App, KHA PhotoBooth
 - **Kantor Rakha**: dunia kantor isometrik yang hidup mengikuti jam WIB, dibuka lewat tombol **Cek Kantor Rakha** (`/kantor-rakha/`)
 - **Kontak** lewat EmailJS, email, dan WhatsApp
@@ -26,8 +26,8 @@ public/
   kantor-rakha/    kode Kantor Rakha (HTML, CSS, JS murni, Canvas 2D)
 src/
   data/profile.js  semua data diri, proyek, dan link — ubah konten di sini
-  components/      Intro, Header, Hero, About, Projects, KantorRakha, Contact, Footer
-  styles/main.css  design system (kartu, tombol, label)
+  components/      Header, Hero, Projects, KantorRakha, About, Contact, Footer
+  styles/main.css  gaya dasar (tombol, label, link)
 tailwind.config.js warna dan font
 ```
 
