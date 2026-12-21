@@ -1,273 +1,308 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiArrowUpRight, FiArrowDownRight, FiX, FiCalendar, FiHeart, FiMapPin } from 'react-icons/fi';
-import { profile, skills, KANTOR_RAKHA_URL } from '../data/profile';
+import { FiX } from 'react-icons/fi';
 
-const ease = [0.22, 1, 0.36, 1];
-const rise = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, ease, delay },
-});
+// Import the image directly
+import profileImage from '../../public/asset/rakha.png';
 
-function splitName(full) {
-  const parts = full.trim().split(/\s+/);
-  const last = parts.pop();
-  return [parts.join(' '), last];
-}
-
-function InfoModal({ onClose }) {
-  const closeRef = useRef(null);
-
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeRef.current && closeRef.current.focus();
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [onClose]);
-
-  const rows = [
-    { icon: FiCalendar, label: 'Tanggal Lahir', value: profile.birthDate },
-    { icon: FiHeart, label: 'Hobi', value: profile.hobby },
+const Hero = () => {
+  const [showInfo, setShowInfo] = useState(false);
+  const title = "PORTFOLIO 2025".split("");
+  const colors = [
+    'text-white', 'text-neon-green', 'text-neon-blue', 'text-white', 'text-neon-green',
+    'text-white', 'text-neon-blue', 'text-neon-green', 'text-white', 'text-neon-green',
+    'text-white', 'text-neon-blue', 'text-neon-green'
   ];
 
   return (
-    <motion.div
-      className="fixed inset-0 z-[65] flex items-center justify-center bg-ink-950/70 p-5 backdrop-blur-md"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={onClose}
-    >
-      <motion.div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="info-title"
-        className="card w-full max-w-sm overflow-hidden bg-ink-900/80 p-6"
-        initial={{ opacity: 0, y: 24, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 16, scale: 0.97 }}
-        transition={{ duration: 0.35, ease }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-lime/20 blur-3xl" aria-hidden="true" />
-        <div className="relative flex items-start justify-between gap-4">
-          <div>
-            <span className="eyebrow">Data diri</span>
-            <h3 id="info-title" className="h-display mt-3 text-3xl">
-              Personal <span className="accent-serif text-lime">Information</span>
-            </h3>
-          </div>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-lime hover:text-lime"
-          >
-            <FiX size={16} />
-          </button>
-        </div>
-
-        <div className="relative mt-6 flex items-center gap-4">
-          <img
-            src={profile.photo}
-            alt=""
-            width={900}
-            height={1200}
-            className="h-16 w-12 rounded-xl object-cover"
-          />
-          <div>
-            <p className="font-medium">{profile.name}</p>
-            <p className="font-mono text-xs text-mute">{profile.role}</p>
-          </div>
-        </div>
-
-        <dl className="relative mt-6 space-y-2">
-          {rows.map(({ icon: Icon, label, value }) => (
-            <div key={label} className="flex items-center justify-between rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3">
-              <dt className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
-                <Icon size={13} className="text-lime" aria-hidden="true" />
-                {label}
-              </dt>
-              <dd className="text-sm text-white">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-export default function Hero() {
-  const [showInfo, setShowInfo] = useState(false);
-  const closeInfo = useCallback(() => setShowInfo(false), []);
-  const [first, last] = splitName(profile.name);
-  const loop = [...skills, ...skills];
-
-  return (
-    <section id="home" className="relative flex min-h-screen flex-col overflow-hidden pt-28 sm:pt-32">
-      {/* Latar: grid + aurora */}
-      <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -left-32 top-10 h-[28rem] w-[28rem] animate-aurora rounded-full bg-lime/[0.13] blur-[120px]" />
-        <div
-          className="absolute right-[-10rem] top-1/3 h-[32rem] w-[32rem] animate-aurora rounded-full bg-volt/20 blur-[130px]"
-          style={{ animationDelay: '-6s' }}
-        />
-        <div
-          className="absolute bottom-0 left-1/3 h-[22rem] w-[22rem] animate-aurora rounded-full bg-cyan/10 blur-[120px]"
-          style={{ animationDelay: '-12s' }}
-        />
+    <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16 md:pt-20">
+      {/* Animated background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-dark-blue via-darker-blue to-darker-blue">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neon-green/5 via-transparent to-transparent w-full h-full"></div>
       </div>
+      
+     
+      <motion.div 
+        className="absolute top-0 left-1/2 w-1 h-1/4 bg-gradient-to-b from-neon-green to-transparent z-0"
+        initial={{ height: 0 }}
+        animate={{ height: '25%' }}
+        transition={{ duration: 1, delay: 0.5 }}
+      />
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center">
+       
+          <motion.div 
+            className="relative mx-auto mb-12 w-56 h-64 md:w-72 md:h-80 cursor-pointer"
+            onClick={() => setShowInfo(true)}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ 
+              opacity: 1, 
+              y: 0,
+              rotate: [0, -5, 5, -3, 3, 0]
+            }}
+            drag
+            dragConstraints={{
+              top: -100,
+              left: -100,
+              right: 100,
+              bottom: 100,
+            }}
+            dragElastic={0.1}
+            dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
+            whileDrag={{
+              scale: 1.05,
+              transition: { duration: 0.1 }
+            }}
+            onDragEnd={(e, info) => {
+              
+              if (info.offset.x > 50 || info.offset.x < -50 || info.offset.y > 50 || info.offset.y < -50) {
 
-      <div className="container-x relative flex flex-1 flex-col justify-center pb-16">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Teks */}
-          <div className="order-2 lg:order-1 lg:col-span-7">
-            <motion.div {...rise(0.1)} className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="eyebrow">Portfolio 2027</span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
-                <FiMapPin size={12} aria-hidden="true" /> Indonesia · GMT+7
-              </span>
-            </motion.div>
-
-            <h1 className="h-display mt-6 text-[clamp(3rem,11vw,7.5rem)]">
-              <span className="block overflow-hidden pb-1">
-                <motion.span
-                  className="block"
-                  initial={{ y: '110%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, ease, delay: 0.15 }}
-                >
-                  {first}
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden pb-3">
-                <motion.span
-                  className="block"
-                  initial={{ y: '110%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, ease, delay: 0.27 }}
-                >
-                  <span className="accent-serif text-gradient pr-2">{last}</span>
-                  <span className="text-lime">.</span>
-                </motion.span>
-              </span>
-            </h1>
-
-            <motion.div {...rise(0.45)} className="mt-6 flex items-center gap-3">
-              <span className="h-px w-10 bg-lime" aria-hidden="true" />
-              <p className="font-mono text-sm uppercase tracking-[0.2em] text-white">{profile.role}</p>
-            </motion.div>
-
-            <motion.p {...rise(0.55)} className="mt-5 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">
-              {profile.tagline}
-            </motion.p>
-
-            <motion.div {...rise(0.65)} className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="#projects" className="btn-primary group">
-                Lihat Proyek
-                <FiArrowDownRight className="transition-transform group-hover:rotate-[-45deg]" aria-hidden="true" />
-              </a>
-              <a href={KANTOR_RAKHA_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost group">
-                Cek Kantor Rakha
-                <FiArrowUpRight
-                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Foto */}
-          <motion.div
-            className="order-1 mx-auto w-full max-w-[17rem] sm:max-w-xs lg:order-2 lg:col-span-5 lg:max-w-sm"
-            initial={{ opacity: 0, scale: 0.94, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, ease, delay: 0.2 }}
+                return {
+                  rotate: info.offset.x * 0.1,
+                  transition: { 
+                    type: "spring",
+                    stiffness: 100,
+                    damping: 10
+                  }
+                };
+              }
+            }}
+            transition={{ 
+              duration: 1.5,
+              delay: 0.2,
+              rotate: { 
+                repeat: Infinity, 
+                repeatType: "reverse",
+                duration: 4,
+                ease: "easeInOut"
+              },
+              y: { 
+                type: "spring", 
+                stiffness: 100, 
+                damping: 10 
+              }
+            }}
+            whileHover={{ 
+              scale: 1.03,
+              rotate: 0,
+              transition: { duration: 0.3 }
+            }}
           >
-            <div className="relative">
-              <div
-                className="absolute -inset-6 rounded-[2.5rem] bg-lime/20 blur-3xl"
-                aria-hidden="true"
+           
+            <motion.div 
+              className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-24 h-16 bg-gradient-to-b from-gray-200 via-gray-300 to-gray-400 rounded-t-full shadow-md"
+              animate={{
+                y: [0, -5, 0],
+                scaleY: [1, 1.05, 1]
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut"
+              }}
+              drag="y"
+              dragConstraints={{ top: 0, bottom: 0 }}
+              dragElastic={0.2}
+            >
+              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-gradient(145deg, #9e9e9e, #616161) rounded-full border-2 border-gray-100 shadow-inner">
+                <motion.div 
+                  className="absolute inset-0 rounded-full border-2 border-white/20"
+                  animate={{ rotate: 360 }}
+                  transition={{ 
+                    duration: 8, 
+                    repeat: Infinity, 
+                    ease: "linear" 
+                  }}
+                />
+              </div>
+            </motion.div>
+            
+            {/* Lanyard Border */}
+            <motion.div 
+              className="absolute inset-0 border-6 border-neon-green rounded-xl shadow-lg"
+              animate={{
+                boxShadow: [
+                  '0 0 15px rgba(74, 222, 128, 0.5)',
+                  '0 0 30px rgba(74, 222, 128, 0.7)',
+                  '0 0 15px rgba(74, 222, 128, 0.5)'
+                ]
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                repeatType: "reverse"
+              }}
+            >
+              <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-6 h-3 bg-neon-green rounded-b-full"></div>
+            </motion.div>
+            
+ 
+            <motion.div 
+              className="absolute inset-1 overflow-hidden rounded-lg"
+              animate={{
+                y: [0, -10, 0],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut"
+              }}
+            >
+              <img 
+                src={profileImage}
+                alt="Profile" 
+                className="w-full h-full object-cover"
+                style={{ transform: 'scale(1.02)' }}
+                onError={(e) => {
+                  console.error('Error loading image:', e.target.src);
+                  // Try alternative paths if the first one fails
+                  const paths = [
+                    '/asset/rakha.png',
+                    'asset/rakha.png',
+                    './asset/rakha.png',
+                    '/rakha.png',
+                    'rakha.png',
+                    './rakha.png'
+                  ];
+                  
+                  // Try each path until one works
+                  const currentSrc = e.target.src.split('/').pop();
+                  const currentIndex = paths.findIndex(path => path.endsWith(currentSrc));
+                  const nextIndex = (currentIndex + 1) % paths.length;
+                  e.target.src = paths[nextIndex];
+                }}
               />
-              <button
-                type="button"
-                onClick={() => setShowInfo(true)}
-                className="group relative block w-full overflow-hidden rounded-4xl border border-white/10 bg-ink-800 p-2 text-left"
-                aria-label="Lihat informasi pribadi"
+            </motion.div>
+            
+
+            <motion.div 
+              className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-32 h-8 bg-gradient-to-b from-neon-green via-neon-green/90 to-transparent rounded-b-full shadow-inner"
+              animate={{
+                width: ['8rem', '8.5rem', '8rem'],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                repeatType: "reverse"
+              }}
+            >
+              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-6 h-3 bg-neon-green/50 rounded-b-full"></div>
+            </motion.div>
+          </motion.div>
+          
+
+          <motion.h1 
+            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-6 md:mb-8 tracking-tight mt-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {title.map((letter, index) => (
+              <motion.span
+                key={index}
+                className={`inline-block ${colors[index] || 'text-white'}`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  delay: 0.1 * index,
+                  type: 'spring',
+                  stiffness: 100,
+                  damping: 10
+                }}
               >
-                <div className="relative overflow-hidden rounded-[1.6rem]">
-                  <img
-                    src={profile.photo}
-                    alt={profile.name}
-                    width={900}
-                    height={1200}
-                    loading="eager"
-                    fetchpriority="high"
-                    className="aspect-[3/4] h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                {letter === " " ? "\u00A0" : letter}
+              </motion.span>
+            ))}
+          </motion.h1>
+          
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.5 }}
+            className="relative px-2 sm:px-0"
+          >
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-handwriting text-neon-green mb-4 md:mb-6">
+              Muhammad Rakha Akbar
+            </h2>
+            <div className="relative">
+              <p className="text-white/80 max-w-2xl mx-auto text-base sm:text-lg md:text-xl leading-relaxed mb-6 md:mb-8 px-4 sm:px-0">
+                Web development
+              </p>
+              
+             
+              <motion.div 
+                className="absolute left-1/2 top-full mt-6 md:mt-8 transform -translate-x-1/2"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1, duration: 0.5 }}
+              >
+                <div className="w-5 h-8 sm:w-6 sm:h-10 border-2 border-neon-green rounded-full flex justify-center p-1">
+                  <motion.div
+                    className="w-1 h-2 sm:h-3 bg-neon-green rounded-full"
+                    animate={{ y: [0, 6, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" aria-hidden="true" />
-
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink-950/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur-md">
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inset-0 animate-blink rounded-full bg-lime" />
-                      <span className="relative h-2 w-2 rounded-full bg-lime" />
-                    </span>
-                    Siap Kolaborasi
-                  </span>
-
-                  <div className="absolute inset-x-3 bottom-3 flex items-end justify-between">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">{profile.brand} / ID</p>
-                      <p className="text-base font-medium">{profile.nickname}</p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-xs text-white/90 backdrop-blur-md transition-colors group-hover:bg-lime group-hover:text-ink-950">
-                      Info <FiArrowUpRight size={12} aria-hidden="true" />
-                    </span>
-                  </div>
                 </div>
-              </button>
+              </motion.div>
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Marquee skill */}
-      <motion.div
-        className="relative border-y border-white/[0.08] bg-white/[0.02] py-4 backdrop-blur-sm"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.8 }}
-      >
-        <div
-          className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-          aria-label="Keahlian"
-        >
-          <ul className="flex w-max animate-marquee items-center">
-            {loop.map((s, i) => (
-              <li
-                key={`${s}-${i}`}
-                aria-hidden={i >= skills.length ? 'true' : undefined}
-                className="flex items-center gap-6 pr-6 text-xl font-medium tracking-tight text-white/80 sm:text-2xl"
+      {/* Personal Info Modal */}
+      <AnimatePresence>
+        {showInfo && (
+          <motion.div 
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowInfo(false)}
+          >
+            <motion.div 
+              className="bg-darker-blue rounded-xl p-8 max-w-md w-full relative border border-emerald-400/30"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button 
+                className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+                onClick={() => setShowInfo(false)}
               >
-                <span>{s}</span>
-                <span className="accent-serif text-lime" aria-hidden="true">
-                  ✦
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </motion.div>
-
-      <AnimatePresence>{showInfo && <InfoModal onClose={closeInfo} />}</AnimatePresence>
+                <FiX size={24} />
+              </button>
+              
+              <div className="text-center">
+                <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-emerald-400/50">
+                  <img 
+                    src={profileImage} 
+                    alt="Profile" 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-4">Personal Information</h3>
+                <div className="space-y-3 text-left bg-gray-800/50 p-4 rounded-lg">
+                  <div className="flex items-center">
+                    <span className="text-emerald-400 w-24">Tanggal Lahir</span>
+                    <span className="text-gray-300">05-10-2004</span>
+                  </div>
+                  <div className="flex items-start">
+                    <span className="text-emerald-400 w-24 flex-shrink-0">Hobi</span>
+                    <span className="text-gray-300">Game dan Code</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
-}
+};
+
+export default Hero;

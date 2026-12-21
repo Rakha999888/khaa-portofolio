@@ -1,40 +1,108 @@
-# Portfolio · Muhammad Rakha Akbar
+# Portfolio 2025
 
-Portofolio web developer front-end, dibangun dengan React, Framer Motion, dan Tailwind CSS. Live: [khaaportofolio.netlify.app](https://khaaportofolio.netlify.app/)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/YOUR_NETLIFY_DEPLOY_ID/deploy-status)](https://app.netlify.com/sites/khaaportofolio/deploys)
 
-## Isi
+A modern, responsive portfolio website built with React, Framer Motion, and Tailwind CSS. This portfolio showcases my work, skills, and experience in web development.
 
-- **Hero** dengan foto, info pribadi (klik foto), dan marquee skill
-- **Tentang**: bento grid profil, quote, skill, tools
-- **Proyek**: Ruang Suara, NutriJel, Toyota Indonesia, Notes App, KHA PhotoBooth
-- **Kantor Rakha**: dunia kantor isometrik yang hidup mengikuti jam WIB, dibuka lewat tombol **Cek Kantor Rakha** (`/kantor-rakha/`)
-- **Kontak** lewat EmailJS, email, dan WhatsApp
+## 🚀 Live Demo
 
-## Menjalankan
+Check out the live demo: [https://khaaportofolio.netlify.app/](https://khaaportofolio.netlify.app/)
 
-```bash
-npm install
-npm start        # http://localhost:5000
-npm run build    # hasil di dist/
+## ✨ Features
+
+- 🎨 Modern and responsive design
+- ✨ Smooth animations with Framer Motion
+- 🌙 Dark mode support
+- 📱 Mobile-first approach
+- ⚡ Optimized for performance
+- 🎯 Interactive UI elements
+
+## 🛠️ Technologies Used
+
+- **Frontend Framework**: React.js
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Build Tool**: Webpack
+- **Version Control**: Git & GitHub
+- **Deployment**: Netlify
+
+## 📦 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/portfolio-2025.git
+   cd portfolio-2025
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
+   The app will be available at `http://localhost:5000`
+
+## 🚀 Deployment
+
+This project is deployed on Netlify. The deployment is automated through GitHub integration.
+
+### Manual Deployment
+
+1. Build the project:
+   ```bash
+   npm run build
+   ```
+
+2. The `dist` directory will contain the production build.
+
+## 📂 Project Structure
+
+```
+portfolio-2025/
+├── public/              # Static files
+│   └── asset/           # Assets (images, icons, etc.)
+├── src/
+│   ├── components/      # Reusable components
+│   ├── styles/          # Global styles
+│   ├── App.js           # Main App component
+│   └── index.js         # Application entry point
+├── .gitignore
+├── package.json
+├── webpack.config.js    # Webpack configuration
+└── README.md
 ```
 
-## Struktur
+## 🎨 Customization
 
-```
-public/
-  asset/           gambar (WebP)
-  kantor-rakha/    kode Kantor Rakha (HTML, CSS, JS murni, Canvas 2D)
-src/
-  data/profile.js  semua data diri, proyek, dan link — ubah konten di sini
-  components/      Intro, Header, Hero, About, Projects, KantorRakha, Contact, Footer
-  styles/main.css  design system (kartu, tombol, label)
-tailwind.config.js warna dan font
-```
+### Changing the Profile Picture
 
-## Deploy
+1. Replace the image file at `public/asset/rakha.png` with your own image.
+2. Make sure to keep the same filename or update the import in the Hero component.
 
-Netlify membangun dengan `npm run build` dan menerbitkan `dist/` (lihat `netlify.toml`).
+### Modifying Colors
 
-## Author
+Colors are defined in the Tailwind configuration file (`tailwind.config.js`). You can customize the color scheme by updating the `theme.extend.colors` section.
 
-**Muhammad Rakha Akbar** · [GitHub](https://github.com/Rakha999888) · [LinkedIn](https://www.linkedin.com/in/muhammad-rakha-akbar/)
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 👨‍💻 Author
+
+- **Muhammad Rakha Akbar**
+- **Website**: [khaaportofolio.netlify.app](https://khaaportofolio.netlify.app/)
+- **GitHub**: [@yourusername](https://github.com/yourusername)
+
+## 🙏 Acknowledgements
+
+- [React](https://reactjs.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Framer Motion](https://www.framer.com/motion/)
+- [Netlify](https://www.netlify.com/)
+
+---
+
+⭐ Feel free to star this repository if you find it useful!
