@@ -28,7 +28,7 @@ module.exports = {
         use: ['style-loader', 'css-loader', 'postcss-loader'],
       },
       {
-        test: /\.(png|svg|jpg|jpeg|gif)$/i,
+        test: /\.(png|svg|jpg|jpeg|gif|webp)$/i,
         type: 'asset/resource',
         generator: {
           filename: 'images/[name][ext]',
@@ -62,6 +62,11 @@ module.exports = {
         {
           from: 'public/asset',
           to: 'asset',
+          noErrorOnMissing: true,
+        },
+        {
+          from: 'public/kantor-rakha',
+          to: 'kantor-rakha',
           noErrorOnMissing: true,
         },
       ],
