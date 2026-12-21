@@ -26,17 +26,25 @@ const KantorRakha = () => (
         </div>
       </div>
 
-      <a href={KANTOR_RAKHA_URL} target="_blank" rel="noopener noreferrer" className="group mt-12 block overflow-hidden border border-paper/15 md:mt-16">
-        <img
-          src={kantorRakha.image}
-          alt="Kantor Rakha: an isometric office with characters at work"
-          loading="lazy"
-          decoding="async"
-          width="1400"
-          height="875"
-          className="w-full transition-transform duration-700 group-hover:scale-[1.02]"
-        />
-      </a>
+      <div className="mt-12 md:mt-16">
+        <div className="mb-3 flex items-center justify-between font-mono text-xs text-paper/50">
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            Live, running right here
+          </span>
+          <a href={KANTOR_RAKHA_URL} target="_blank" rel="noopener noreferrer" className="hover:text-paper">
+            Open full screen ↗
+          </a>
+        </div>
+        <div className="aspect-[4/5] w-full overflow-hidden border border-paper/15 bg-[#9fd0ff] sm:aspect-[16/10]">
+          <iframe
+            src={KANTOR_RAKHA_URL}
+            title="Kantor Rakha, live"
+            loading="lazy"
+            className="h-full w-full"
+          />
+        </div>
+      </div>
 
       <dl className="mt-10 grid gap-px overflow-hidden border border-paper/15 bg-paper/15 sm:grid-cols-2 lg:grid-cols-4">
         {kantorRakha.highlights.map(([title, text]) => (

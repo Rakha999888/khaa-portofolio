@@ -93,6 +93,5 @@ export const kantorRakha = {
 export const navItems = [
   { name: 'Work', href: '#work' },
   { name: 'Kantor Rakha', href: '#kantor-rakha' },
-  { name: 'About', href: '#about' },
   { name: 'Contact', href: '#contact' },
 ];
