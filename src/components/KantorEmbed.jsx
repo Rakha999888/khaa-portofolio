@@ -1,10 +1,32 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { KANTOR_RAKHA_URL } from '../data/profile';
 
 // The live game is interactive (drag, zoom), which would trap page scrolling.
 // So it starts as a "tap to play" preview; tapping hands control to the game.
+// The hosting adds "X-Frame-Options: DENY", which blocks a normal <iframe src>.
+// Loading the page HTML ourselves and passing it as srcdoc avoids that:
+// srcdoc has no response headers, and <base> points its files at /kantor-rakha/.
+const useKantorDoc = () => {
+  const [doc, setDoc] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    fetch(KANTOR_RAKHA_URL)
+      .then((r) => r.text())
+      .then((html) => {
+        const base = new URL('./', new URL(KANTOR_RAKHA_URL, window.location.href)).href;
+        if (alive) setDoc(html.replace(/<head([^>]*)>/i, `<head$1><base href="${base}">`));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return doc;
+};
+
 const KantorEmbed = () => {
   const [playing, setPlaying] = useState(false);
+  const doc = useKantorDoc();
 
   return (
     <div>
@@ -22,13 +44,15 @@ const KantorEmbed = () => {
       </div>
 
       <div className="relative aspect-[3/4] w-full overflow-hidden border border-paper/15 bg-[#9fd0ff] sm:aspect-[16/10]">
-        <iframe
-          src={KANTOR_RAKHA_URL}
-          title="Kantor Rakha, live"
-          loading="lazy"
-          className={`h-full w-full ${playing ? '' : 'pointer-events-none'}`}
-          tabIndex={playing ? 0 : -1}
-        />
+        {doc && (
+          <iframe
+            srcDoc={doc}
+            title="Kantor Rakha, live"
+            loading="lazy"
+            className={`h-full w-full ${playing ? '' : 'pointer-events-none'}`}
+            tabIndex={playing ? 0 : -1}
+          />
+        )}
 
         {!playing && (
           <button
